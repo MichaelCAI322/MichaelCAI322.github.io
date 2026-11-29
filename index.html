@@ -6,6 +6,16 @@
     <meta name="description" content="Tsai Tzu Chung - Academic Homepage">
     <title>Tsai Tzu Chung</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .repository-panel summary { cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+        .repository-readme { margin-top: 1rem; }
+        .repository-readme > * { margin-top: 0.85rem; }
+        .repository-readme ul, .repository-readme ol { padding-inline-start: 1.5rem; }
+        .repository-readme blockquote { border-inline-start: 3px solid currentColor; padding-inline-start: 1rem; }
+        .readme-table { overflow-x: auto; }
+        .readme-table table { border-collapse: collapse; }
+        .readme-table th, .readme-table td { border: 1px solid #888; padding: 0.35rem 0.6rem; }
+    </style>
 </head>
 <body>
 
@@ -15,7 +25,7 @@
             <ul>
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#publications">Publications</a></li>
+                <li><a href="#publications">Researches and Publications</a></li>
             </ul>
         </nav>
     </header>
@@ -59,16 +69,119 @@
 
         <section id="projects">
             <h2 class="section-title reveal">Projects</h2>
-            <div class="card reveal">
-                <p class="placeholder">Coming Soon</p>
-            </div>
+            <details class="card reveal repository-panel">
+                <summary>Credit-Scorecard-and-Risk-Strategy</summary>
+                <div class="repository-readme" lang="zh">
+                    <p><a href="https://github.com/MichaelCAI322/Credit-Scorecard-and-Risk-Strategy">View on GitHub</a></p>
+                    <h3>Consumer Finance Risk Modeling &amp; Decision Strategy Validation</h3>
+                    <p><strong>消费金融全生命周期风险建模与决策策略验证</strong></p>
+                    <p>Credit Risk Modeling | Scorecard Development | Risk Strategy | Fraud Detection | Model Validation</p>
+                    <h4>1. Project Overview</h4>
+                    <p>本项目面向消费金融业务中的全生命周期风险管理问题，基于三个公开数据集，构建覆盖贷前申请审批、贷中行为风险、贷后催收分层、多期风险预警、预期损失情景分析及开户反欺诈的六个独立建模实验。</p>
+                    <p>区别于仅关注分类模型预测性能的传统信用评分项目，本项目重点研究如何将统计学习与机器学习模型转化为可解释、可验证且具有业务约束的风险决策工具。</p>
+                    <p>项目主要围绕以下问题展开：</p>
+                    <ul><li>如何构建具有可解释性、可逐箱复算的信用评分卡？</li><li>如何将违约概率（PD）转化为审批阈值与风险决策？</li><li>如何利用历史账单与还款行为识别存量客户风险迁移？</li><li>如何在有限人工审核与催收产能下进行风险排序？</li><li>如何识别跨时间分布变化、概率失准与模型排序失效？</li><li>如何评估风险、额度与损失参数变化对资产组合的影响？</li></ul>
+                    <h4>2. Project Framework</h4>
+                    <div class="readme-table"><table><thead><tr><th>Module</th><th>Business Scenario</th><th>Modeling Objective</th></tr></thead><tbody><tr><td>A — Application Scoring</td><td>贷前申请审批</td><td>信用评分与审批阈值优化</td></tr><tr><td>B — Behavioral Scoring</td><td>贷中行为管理</td><td>下一账期逾期风险预测</td></tr><tr><td>C — Collection Scoring</td><td>贷后催收管理</td><td>持续逾期风险与案件优先级排序</td></tr><tr><td>D — Early Warning</td><td>多期风险预警</td><td>未来两期风险状态恶化预测</td></tr><tr><td>E — Expected Loss Analysis</td><td>额度与损失管理</td><td>PD、LGD、EAD 情景敏感性分析</td></tr><tr><td>F — Fraud Detection</td><td>开户反欺诈</td><td>低基率欺诈识别与审核资源配置</td></tr></tbody></table></div>
+                    <p>整体建模流程：</p>
+                    <p><strong>Business Definition → Data Processing → Observation &amp; Performance Window → Feature Engineering → Risk Modeling → Probability Calibration → Strategy Simulation → Model Validation &amp; Monitoring</strong></p>
+                    <h4>3. Dataset</h4>
+                    <p>项目使用三个公开数据集，覆盖约 118 万条原始记录。</p>
+                    <div class="readme-table"><table><thead><tr><th>Dataset</th><th>Sample Size</th><th>Application</th></tr></thead><tbody><tr><td>Give Me Some Credit</td><td>150,000</td><td>Application Scoring &amp; Loss Analysis</td></tr><tr><td>UCI Default of Credit Card Clients</td><td>30,000</td><td>Behavioral Scoring, Collection &amp; Early Warning</td></tr><tr><td>Feedzai Bank Account Fraud — Base</td><td>1,000,000</td><td>Fraud Detection</td></tr></tbody></table></div>
+                    <p><strong>Data Sources</strong></p>
+                    <ul><li><a href="https://www.kaggle.com/competitions/GiveMeSomeCredit/data">Give Me Some Credit — Kaggle</a></li><li><a href="https://doi.org/10.24432/C55S3H">Default of Credit Card Clients — UCI</a></li><li><a href="https://www.kaggle.com/datasets/sgpjesus/bank-account-fraud-dataset-neurips-2022">Bank Account Fraud Dataset — NeurIPS 2022</a></li></ul>
+                    <p>三个数据集来源于不同机构场景与时期，分别用于独立实验，而非直接拼接构建统一客户生命周期数据库。其中 Feedzai BAF 为基于真实业务特征生成的合成数据。</p>
+                    <h4>4. Methodology</h4>
+                    <h5>Module A — Application Scorecard &amp; Approval Strategy</h5>
+                    <p>针对贷前信用风险评估与审批决策问题，构建可解释的 WOE Logistic Regression 信用评分卡。</p>
+                    <p><strong>Technical Methods</strong></p>
+                    <ul><li>Monotonic Binning &amp; Missing-value Binning</li><li>Weight of Evidence（WOE）</li><li>Information Value（IV）</li><li>Spearman Correlation-based Feature Selection</li><li>L2-regularized Constrained Logistic Regression</li><li>Logit Probability Calibration</li><li>PDO-based Score Scaling</li><li>Scorecard Reason Codes</li><li>Bootstrap Confidence Intervals</li><li>Approval Cutoff Optimization</li></ul>
+                    <p>采用带非负系数约束的逻辑回归，结合 PDO 评分映射，实现从违约概率到逐变量、逐分箱信用分值的转换，并使用 HistGradientBoosting 作为非线性对照模型。</p>
+                    <p>在最低审批通过率约束下，基于假设的好坏客户收益结构进行阈值优化，并在独立留样上回放冻结审批策略。</p>
+                    <p><strong>Key Results</strong></p>
+                    <ul><li>WOE-LR AUC：0.844</li><li>KS：0.532</li><li>AUC 95% Bootstrap CI：[0.834, 0.855]</li><li>审批通过率：83.8%</li><li>通过客群坏率：6.5%（全部通过基准）→ 2.8%</li><li>坏样本拦截率：64.1%</li></ul>
+                    <h5>Module B — Behavioral Risk Modeling &amp; Model Failure Diagnosis</h5>
+                    <p>针对存量信用卡客户的动态风险管理问题，基于历史账单金额、还款金额、支付比例与账期状态构造时变行为特征，预测下一账期发生正滞后状态的风险。</p>
+                    <p><strong>Technical Methods</strong></p>
+                    <ul><li>Observation / Performance Window</li><li>Temporal Feature Engineering</li><li>Customer-level Data Partitioning</li><li>Out-of-Time Validation（OOT）</li><li>Population Stability Index（PSI）</li><li>Roll-rate Analysis</li><li>Risk Migration Diagnosis</li></ul>
+                    <p>跨月验证发现模型排序性能显著退化，AUC 从校准期的 0.659 下降至测试期的 0.377，而同期 PSI 仅为 0.0394。</p>
+                    <p>通过固定客户队列的风险状态迁移分析，进一步定位到进入状态 1 的比例由 0.1% 上升至 7.4%。</p>
+                    <p>该实验保留模型验证失败的结果，并讨论仅依赖 PSI 无法充分识别条件风险关系变化的问题。在缺乏原始业务日志的情况下，不对排序反转作未经验证的因果归因。</p>
+                    <h5>Module C — Collection Scoring &amp; Capacity-constrained Strategy</h5>
+                    <p>针对有限催收资源下的案件优先级管理问题，构建持续逾期风险预测模型，并依据风险评分进行案件分层及处置容量回放。</p>
+                    <p><strong>Technical Methods</strong></p>
+                    <ul><li>Conditional Risk Modeling</li><li>WOE Logistic Regression</li><li>Delinquency Risk Stratification</li><li>Capacity-constrained Threshold Selection</li><li>Probability Calibration Diagnostics</li></ul>
+                    <p><strong>Key Results</strong></p>
+                    <ul><li>OOT AUC：0.787</li><li>KS：0.527</li><li>相较历史状态基线，AUC 提升 0.276</li><li>测试期选中队列的持续逾期率：97.6%</li></ul>
+                    <p>同时识别出跨月概率低估问题，区分风险预测能力与催收干预的真实增量价值，为进一步引入 Uplift Modeling 或随机对照实验提供研究方向。</p>
+                    <h5>Module D — Multi-period Risk Early Warning</h5>
+                    <p>基于历史行为信息，预测尚未达到较高风险状态的客户，在未来两个账期内发生风险状态恶化的概率。</p>
+                    <p><strong>Technical Methods</strong></p>
+                    <ul><li>Multi-period Label Construction</li><li>Temporal Validation</li><li>Risk State Transition</li><li>Early Warning Risk Ranking</li><li>Population Stability Monitoring</li></ul>
+                    <p><strong>Key Results</strong></p>
+                    <ul><li>OOT AUC：0.677</li><li>KS：0.271</li><li>相较状态基线，AUC 提升 0.177</li></ul>
+                    <p>该模块将单期行为风险预测拓展至多期风险预警，支持提前识别潜在风险恶化客群。</p>
+                    <h5>Module E — Expected Loss &amp; Credit Exposure Stress Testing</h5>
+                    <p>基于 A 卡冻结审批客群，构建预期损失情景分析框架：</p>
+                    <p><strong>Expected Loss = PD × LGD × EAD</strong></p>
+                    <p>通过改变违约赔率、违约损失率与风险敞口，模拟不同风险压力和额度策略下的组合损失。</p>
+                    <div class="readme-table"><table><thead><tr><th>Scenario</th><th>Relative Expected Loss</th></tr></thead><tbody><tr><td>Baseline</td><td>1.00×</td></tr><tr><td>PD &amp; LGD Stress</td><td>1.95×</td></tr><tr><td>Stress with Credit Limit Increase</td><td>2.54×</td></tr><tr><td>Stress with Credit Limit Decrease</td><td>1.37×</td></tr></tbody></table></div>
+                    <p>该实验用于分析风险假设与额度变化向组合损失的传导机制，不作为正式会计减值计量或真实额度策略收益估计。</p>
+                    <h5>Module F — Fraud Detection &amp; Review Capacity Optimization</h5>
+                    <p>针对低欺诈发生率与有限人工审核资源的问题，构建基于 WOE-LR 与 Histogram-based Gradient Boosting 的欺诈识别模型。</p>
+                    <p><strong>Technical Methods</strong></p>
+                    <ul><li>Imbalanced Classification</li><li>Histogram-based Gradient Boosting</li><li>Temporal Train / Validation / Test Split</li><li>Precision–Recall Analysis</li><li>Average Precision（AP）</li><li>Recall@K</li><li>Fixed-threshold Policy Simulation</li><li>Fixed-capacity Policy Simulation</li></ul>
+                    <p>在固定阈值和固定审核容量两种决策机制下，比较模型的风险拦截能力与人工审核资源使用效率。</p>
+                    <p><strong>Key Results</strong></p>
+                    <ul><li>测试集欺诈发生率：1.4%</li><li>ROC-AUC：0.838</li><li>KS：0.520</li><li>Average Precision：0.124</li><li>固定阈值下，审核约 2.6% 的申请，捕获 27.9% 的欺诈样本</li><li>固定 2% 审核容量下，HistGB 相较 WOE-LR 额外识别 74 笔欺诈样本</li></ul>
+                    <h4>5. Experimental Results</h4>
+                    <div class="readme-table"><table><thead><tr><th>Module</th><th>Validation</th><th>AUC</th><th>KS</th><th>AP</th></tr></thead><tbody><tr><td>A — Application</td><td>Grouped Holdout</td><td>0.844</td><td>0.532</td><td>0.351</td></tr><tr><td>B — Behavior</td><td>OOT</td><td>0.377</td><td>0.001</td><td>0.095</td></tr><tr><td>C — Collection</td><td>OOT</td><td>0.787</td><td>0.527</td><td>0.966</td></tr><tr><td>D — Early Warning</td><td>OOT</td><td>0.677</td><td>0.271</td><td>0.153</td></tr><tr><td>F — Fraud</td><td>OOT</td><td>0.838</td><td>0.520</td><td>0.124</td></tr></tbody></table></div>
+                    <p>各模块具有不同的样本进入条件、事件定义、预测窗口与正类发生率，因此评价指标不宜直接横向比较。</p>
+                    <h4>6. Model Validation &amp; Risk Governance</h4>
+                    <p>项目从以下五个维度评估模型及策略的有效性：</p>
+                    <div class="readme-table"><table><thead><tr><th>Dimension</th><th>Evaluation Methods</th></tr></thead><tbody><tr><td>Discrimination</td><td>AUC, KS, Gini, AP</td></tr><tr><td>Calibration</td><td>Brier Score, Calibration Curve, Mean PD vs. Observed Event Rate</td></tr><tr><td>Stability</td><td>PSI, OOT Validation, Roll-rate Analysis</td></tr><tr><td>Business Performance</td><td>Approval Rate, Bad Rate, Bad Capture Rate, Recall@K</td></tr><tr><td>Interpretability</td><td>WOE, IV, Score Decomposition, Reason Codes</td></tr></tbody></table></div>
+                    <p>进一步讨论模型版本管理、标签成熟度、特征时点一致性、模型异常诊断、策略回滚及上线前独立验证等模型治理问题。</p>
+                    <h4>7. Key Contributions</h4>
+                    <ul><li><strong>Lifecycle-oriented Risk Modeling：</strong> 从单一信用违约分类拓展至申请审批、行为管理、催收、预警、损失分析及反欺诈等业务场景。</li><li><strong>Interpretable Scorecard Development：</strong> 实现从单调分箱、特征筛选、约束优化到概率校准、评分映射与原因码生成的完整建卡流程。</li><li><strong>Decision-oriented Modeling：</strong> 将风险预测与审批通过率、审核容量、坏客户拦截及代理贡献等业务目标结合。</li><li><strong>Temporal Robustness Validation：</strong> 通过跨月验证、风险迁移分析与概率校准诊断识别模型退化，而非仅报告表现良好的实验。</li><li><strong>Reproducible Experiments：</strong> 固定数据版本、随机种子与样本划分，记录原始文件 SHA-256 校验值及实验结果。</li></ul>
+                    <h4>8. Tech Stack</h4>
+                    <div class="readme-table"><table><thead><tr><th>Category</th><th>Tools &amp; Methods</th></tr></thead><tbody><tr><td>Programming</td><td>Python, Jupyter Notebook</td></tr><tr><td>Data Processing</td><td>Pandas, NumPy</td></tr><tr><td>Statistical Modeling</td><td>Logistic Regression, WOE/IV, Probability Calibration</td></tr><tr><td>Machine Learning</td><td>Histogram-based Gradient Boosting</td></tr><tr><td>Numerical Optimization</td><td>SciPy</td></tr><tr><td>Model Validation</td><td>Scikit-learn, Bootstrap</td></tr><tr><td>Visualization</td><td>Matplotlib</td></tr><tr><td>Data Acquisition</td><td>KaggleHub</td></tr></tbody></table></div>
+                    <h4>9. Reproducibility</h4>
+                    <p><strong>Environment</strong></p>
+                    <p>Python 3.11+</p>
+                    <p>Required packages:</p>
+                    <p><code>numpy</code> · <code>pandas</code> · <code>scipy</code> · <code>scikit-learn</code> · <code>matplotlib</code> · <code>kagglehub</code> · <code>ipykernel</code> · <code>threadpoolctl</code></p>
+                    <p><strong>Running the Project</strong></p>
+                    <ol><li>Install the required Python packages.</li><li>Configure Kaggle credentials if necessary, or download the specified dataset versions manually.</li><li>Set the environment variable <code>SCORECARD_DATA_DIR</code> to the directory containing the original CSV files when using local data.</li><li>Open the Jupyter Notebook and execute Restart &amp; Run All.</li></ol>
+                    <p>The Notebook automatically checks dataset versions and SHA-256 checksums before executing the modeling pipeline.</p>
+                    <h4>10. Limitations &amp; Future Work</h4>
+                    <p>本项目为基于公开数据的离线风控研究与建模验证，不代表真实金融机构的生产环境部署结果。</p>
+                    <p>后续研究以及完善方向包括：</p>
+                    <ul><li>Reject Inference &amp; Selective Label Bias</li><li>Distribution Shift &amp; Robust Risk Modeling</li><li>Survival Analysis for Dynamic Default Prediction</li><li>Causal Inference &amp; Uplift Modeling for Collection Strategy</li><li>Risk-based Pricing &amp; Credit Limit Optimization</li><li>Automated Model Monitoring &amp; Champion–Challenger Framework</li></ul>
+                </div>
+            </details>
         </section>
 
         <section id="publications">
-            <h2 class="section-title reveal">Publications</h2>
-            <div class="card reveal">
-                <p class="placeholder">Coming Soon</p>
-            </div>
+            <h2 class="section-title reveal">Researches and Publications</h2>
+            <details class="card reveal repository-panel">
+                <summary>Minibatch-SGD-Inventory-Supplement</summary>
+                <div class="repository-readme" lang="zh">
+                    <p><a href="https://github.com/MichaelCAI322/Minibatch-SGD-Inventory-Supplement">View on GitHub</a></p>
+                    <h3>Minibatch-SGD-Inventory-Supplement</h3>
+                    <p>本项目包含一项基于合成数据的库存优化补充实验，考察 minibatch SGD 在多产品、多资源约束系统中的批量降噪、更新频率与需求变化响应之间的权衡。</p>
+                    <blockquote><strong>实验边界：</strong> 本项目是对相关论文方法的合成实验扩展，不是对原论文数值结果或理论保证的复现。所有需求、成本与资源参数均为本实验自行设定；没有使用企业数据。</blockquote>
+                    <h4>文件</h4>
+                    <ul><li><a href="https://github.com/MichaelCAI322/Minibatch-SGD-Inventory-Supplement/blob/main/%E6%89%B9%E9%87%8FSGD_%E5%90%88%E6%88%90%E5%BA%93%E5%AD%98%E5%AE%9E%E9%AA%8C.ipynb"><code>批量SGD_合成库存实验.ipynb</code></a>：实验代码、参数说明、结果汇总及图表。</li></ul>
+                    <h4>实验设计</h4>
+                    <ul><li><strong>库存系统：</strong> 3 种产品、2 项共享资源约束、连续库存目标；目标库存通过投影满足共同可行域。</li><li><strong>需求：</strong> 各产品需求独立服从 Poisson 分布。稳态场景固定均值；非平稳场景在第 600 期改变均值。</li><li><strong>规模与重复：</strong> 每次运行 1,200 期，12 个配对随机种子；同一重复内各算法面对相同需求路径。</li><li><strong>共同设置：</strong> 初始库存为 <code>(7, 8, 7)</code>，学习率 <code>η = 0.03</code>，成本函数和资源约束在各组间保持一致。</li><li><strong>固定批量组：</strong> 标准 SGD <code>B=1</code>，以及 <code>B=10、50、100</code>。</li><li><strong>自适应扩展：</strong> 常态批量 <code>B=50</code>；EWMA 变化检测（<code>α=0.18</code>，阈值 <code>2.00</code>）触发后切换到 <code>B=1</code> 持续 60 期，再恢复 <code>B=50</code>。检测器读取完整合成需求向量，这是额外假设，不属于原论文算法。</li></ul>
+                    <p>当新目标低于当前库存时，实验通过一个投影子问题计算满足资源约束且不低于当前库存的最近可执行库存。Regret 根据已知合成需求分布的离线最优成本计算；在线策略不会使用这些真值。平均成本则基于模拟路径上的实际成本。</p>
+                    <h4>主要结果</h4>
+                    <p>以下为 12 个配对种子的实验结果。运行时间受机器环境影响，未列作跨机器结论。</p>
+                    <div class="readme-table"><table><thead><tr><th>场景</th><th>结果</th></tr></thead><tbody><tr><td>稳态：<code>B=1</code> 到 <code>B=100</code></td><td>解析梯度批方差由 <code>27.13</code> 降至 <code>0.32</code>；累计 Regret 均值由 <code>390.1</code> 增至 <code>2,120.4</code>；目标更新约由 <code>1,192</code> 次降至 <code>12</code> 次。</td></tr><tr><td>需求突变：固定大批量</td><td><code>B=50</code> 与 <code>B=100</code> 在突变后的 600 期内均未达到预设恢复标准；<code>B=10</code> 平均约需 <code>349</code> 期恢复。</td></tr><tr><td>需求突变：自适应 <code>50→1</code></td><td>平均检测延迟 <code>6.7</code> 期，平均恢复时间 <code>36.8</code> 期；变化后前 100 期平均成本 <code>27.05</code>，低于固定 <code>B=50</code> 的 <code>40.35</code>。</td></tr><tr><td>标准 SGD 基线</td><td><code>B=1</code> 的动态累计 Regret 均值为 <code>705.0</code>，平均恢复时间 <code>32.8</code> 期，在本组动态设置中优于自适应方案。</td></tr></tbody></table></div>
+                    <h4>参考论文</h4>
+                    <p>Lyu, J., Xie, J., Yuan, S., &amp; Zhou, Y. (2025). “A Minibatch Stochastic Gradient Descent-Based Learning Metapolicy for Inventory Systems with Myopic Optimal Policy.” <em>Management Science</em>, 71(7), 5572–5588. <a href="https://doi.org/10.1287/mnsc.2023.00920">https://doi.org/10.1287/mnsc.2023.00920</a></p>
+                </div>
+            </details>
         </section>
     </main>
 
