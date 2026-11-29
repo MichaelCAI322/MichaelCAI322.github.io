@@ -98,3 +98,25 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+const mouseFollower = document.querySelector('.mouse-follower');
+
+if (mouseFollower) {
+    window.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') {
+            mouseFollower.hidden = true;
+            return;
+        }
+
+        mouseFollower.style.setProperty('--pointer-x', `${event.clientX}px`);
+        mouseFollower.style.setProperty('--pointer-y', `${event.clientY}px`);
+        mouseFollower.hidden = false;
+    }, { passive: true });
+
+    const hideMouseFollower = () => {
+        mouseFollower.hidden = true;
+    };
+
+    document.documentElement.addEventListener('pointerleave', hideMouseFollower);
+    window.addEventListener('blur', hideMouseFollower);
+}
